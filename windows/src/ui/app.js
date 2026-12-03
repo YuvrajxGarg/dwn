@@ -458,7 +458,7 @@ function renderList() {
     const running = S.jobs.filter(isActive).length;
     kids.push(h('div', { class: 'sec-head' }, 'In progress',
       running > 1 ? h('button', { class: 'btn-link', onclick: () => { if (confirm(`Stop ${running} downloads?`)) api('jobs/cancel-all', {}).then(refreshJobs); } }, 'Stop all') : null));
-    for (const j of visible) kids.push(jobCard(j));
+    kids.push(...enterNew(list, visible.map(jobCard)));
   }
   const q = S.query.trim().toLowerCase();
   const words = q.split(/\s+/).filter(Boolean);
@@ -492,7 +492,7 @@ function jobCard(j) {
     : [j.error_code === 'signin' ? h('button', { class: 'btn-quiet', style: { height: '30px' }, onclick: openSignIn }, 'Sign in') : null,
       h('button', { class: 'btn-icon', title: 'Try again', onclick: () => api(`jobs/${j.id}/retry`, {}).then(refreshJobs) }, icon('refresh')),
       h('button', { class: 'btn-icon', title: 'Remove from list', onclick: () => api(`jobs/${j.id}/dismiss`, {}).then(refreshJobs) }, icon('x'))];
-  return h('div', { class: 'card job' }, thumb(j.thumbnail, 96, 54),
+  return h('div', { class: 'card job', 'data-key': j.id }, thumb(j.thumbnail, 96, 54),
     h('div', { class: 'meta' }, h('div', { class: 'title' }, j.title), body), h('div', { class: 'acts' }, acts));
 }
 

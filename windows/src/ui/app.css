@@ -83,7 +83,8 @@ body.win .topbar { padding-right: 150px; }
 .sec-head { display: flex; align-items: center; padding: 4px 4px 6px; font-size: 12px; font-weight: 600; color: var(--text3);
   text-transform: uppercase; letter-spacing: .05em; }
 .sec-head button { margin-left: auto; text-transform: none; letter-spacing: 0; }
-.job { display: flex; align-items: center; gap: 14px; padding: 12px; margin-bottom: 8px; animation: up .25s; }
+.job { display: flex; align-items: center; gap: 14px; padding: 12px; margin-bottom: 8px; }
+.job.enter { animation: up .25s; }
 .job .meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .job .title { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .job .line { display: flex; gap: 6px; font-size: 11.5px; color: var(--text2); }

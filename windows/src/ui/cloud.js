@@ -988,7 +988,7 @@ function renderTransfers() {
   const finished = CL.transfers.some((t) => t.state === 'done' || t.state === 'cancelled');
   const list = box.querySelector('.t-list');
   const top = list ? list.scrollTop : 0;
-  const newList = h('div', { class: 't-list' }, [...CL.transfers].reverse().map(transferCard));
+  const newList = h('div', { class: 't-list' }, enterNew(box, [...CL.transfers].reverse().map(transferCard)));
   mount(box, h('div', { class: 'sec-head' }, 'Transfers', finished ? h('button', { class: 'btn-link', onclick: clearFinished }, 'Clear finished') : null), newList);
   newList.scrollTop = top;
 }
@@ -1021,7 +1021,7 @@ function transferCard(t) {
     : [t.direction === 'down' && t.state === 'done' && t.local ? h('button', { class: 'btn-icon', title: revealLabel(), onclick: () => invoke('shell:reveal', t.local).then((r) => r && r.error && toast(r.error, true)) }, icon('search')) : null,
       t.state !== 'done' || t.error ? h('button', { class: 'btn-icon', title: 'Try again (skips files already copied)', onclick: () => transferAction(t, 'retry') }, icon('refresh')) : null,
       h('button', { class: 'btn-icon', title: 'Remove from list', onclick: () => transferAction(t, 'dismiss') }, icon('x'))];
-  return h('div', { class: 'card job tcard' },
+  return h('div', { class: 'card job tcard', 'data-key': t.id },
     h('span', { class: `t-ic${t.state === 'done' ? ' done' : ''}` }, icon(t.direction === 'down' ? 'down' : 'up')),
     h('div', { class: 'meta' }, h('div', { class: 'title' }, t.name),
       active ? progress(frac || 0, t.state === 'queued' || frac == null) : null,

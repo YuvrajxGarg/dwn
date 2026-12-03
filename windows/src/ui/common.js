@@ -289,7 +289,20 @@ function tile(ic, title, on, onToggle) {
 }
 
 function progress(value, indeterminate) {
-  return h('div', { class: `progress${indeterminate ? ' indet' : ''}` }, h('div', { style: { width: `${Math.round((value || 0) * 100)}%` } }));
+  const bar = h('div', { style: { width: `${Math.round((value || 0) * 100)}%` } });
+  // Lists rebuild their bars on every poll; keep the sweep's phase on one clock
+  // so it carries on instead of jumping back to the start each time.
+  if (indeterminate) bar.style.animationDelay = `-${Math.round(performance.now() % 1300)}ms`;
+  return h('div', { class: `progress${indeterminate ? ' indet' : ''}` }, bar);
+}
+
+// Download and transfer lists are rebuilt on every progress poll. Only cards
+// that weren't on screen before get the entry animation; replaying it on each
+// rebuild made the cards flash.
+function enterNew(container, cards) {
+  const shown = new Set([...container.querySelectorAll('[data-key]')].map((e) => e.dataset.key));
+  for (const c of cards) if (!shown.has(c.dataset.key)) c.classList.add('enter');
+  return cards;
 }
 
 // Small floating menu (right-click etc.)
